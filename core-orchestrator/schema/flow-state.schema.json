@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-harness.local/schemas/flow-state.schema.json",
+  "title": "state.json — 需求流程状态机",
+  "description": "通用 AI 开发流程编排的权威状态机。JSON 是权威,Markdown 是证据。",
+  "type": "object",
+  "required": ["work_id", "title", "current_stage", "overall_status", "trace_file", "last_updated_at", "steps"],
+  "additionalProperties": true,
+  "properties": {
+    "work_id": { "type": "string", "pattern": "^WORK-\\d{6}-.+$" },
+    "title": { "type": "string" },
+    "current_stage": {
+      "type": "string",
+      "enum": ["spec", "spec_gate", "plan", "plan_gate", "test_design", "exec", "review", "verify", "ready_gate", "deploy", "e2e_test", "e2e_gate", "done"]
+    },
+    "current_gate": {
+      "type": ["string", "null"],
+      "enum": [null, "spec_gate", "plan_gate", "ready_gate", "e2e_gate"]
+    },
+    "overall_status": {
+      "type": "string",
+      "enum": ["in_progress", "waiting_human", "blocked", "failed", "done", "cancelled"]
+    },
+    "locked_decisions": { "type": "array", "items": { "type": "string" } },
+    "pending_manual_actions": { "type": "array", "items": { "type": "string" } },
+    "failure_context": {
+      "type": ["object", "null"],
+      "required": ["category", "reason"],
+      "properties": {
+        "category": { "type": "string", "enum": ["blocked", "failed", "retry_required", "waiting_human"] },
+        "reason": { "type": "string" },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "recovery_entry": { "type": "string" }
+      }
+    },
+    "code_baselines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repo", "branch", "head_commit", "clean_status", "worktree_policy"],
+        "properties": {
+          "repo": { "type": "string" },
+          "branch": { "type": "string" },
+          "head_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+          "clean_status": { "type": "string", "enum": ["clean", "dirty", "unknown"] },
+          "worktree_policy": {
+            "type": "string",
+            "enum": ["readonly_not_required", "required_for_write", "existing_reuse", "blocked"]
+          }
+        }
+      }
+    },
+    "trace_file": { "type": "string", "pattern": "^agent-trace\\.jsonl$" },
+    "last_updated_at": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}([+-]\\d{2}:\\d{2}|Z)?$"
+    },
+    "steps": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "updated_at"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["pending", "in_progress", "waiting_human", "blocked", "failed", "passed", "skipped", "done"]
+          },
+          "updated_at": { "type": "string" },
+          "evidence": { "type": "array", "items": { "type": "string" } },
+          "note": { "type": "string" },
+          "skip_reason": { "type": "string" }
+        }
+      }
+    }
+  }
+}

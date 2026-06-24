@@ -1,0 +1,10 @@
+{
+  "work_id": "WORK-202606-bad-stage",
+  "title": "阶段名拼错",
+  "current_stage": "tech_design",
+  "overall_status": "in_progress",
+  "current_gate": null,
+  "trace_file": "agent-trace.jsonl",
+  "last_updated_at": "2026-06-18T15:00:00+08:00",
+  "steps": { "spec": { "status": "in_progress", "updated_at": "2026-06-18T15:00:00+08:00" } }
+}

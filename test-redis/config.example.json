@@ -1,0 +1,11 @@
+{
+  "default": "pc-gateway-test",
+  "connections": {
+    "pc-gateway-test": {
+      "host": "127.0.0.1",
+      "port": 6379,
+      "db": 0,
+      "password": "<复制为 config.local.json 后在这里填真实密码;无密码留空字符串>"
+    }
+  }
+}

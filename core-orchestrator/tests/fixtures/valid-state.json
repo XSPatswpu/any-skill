@@ -1,0 +1,30 @@
+{
+  "work_id": "WORK-202606-e2e-demo",
+  "title": "首页配置接口优化",
+  "current_stage": "e2e_gate",
+  "overall_status": "waiting_human",
+  "current_gate": "e2e_gate",
+  "locked_decisions": ["部署分支:feature/home-config,基于 origin/main"],
+  "pending_manual_actions": ["请看 e2e-test-report.md,确认残余失败可否接受"],
+  "failure_context": null,
+  "code_baselines": [
+    {
+      "repo": "home-service",
+      "branch": "feature/home-config",
+      "head_commit": "a1b2c3d",
+      "clean_status": "clean",
+      "worktree_policy": "readonly_not_required"
+    }
+  ],
+  "trace_file": "agent-trace.jsonl",
+  "last_updated_at": "2026-06-18T15:00:00+08:00",
+  "steps": {
+    "spec": { "status": "done", "updated_at": "2026-06-18T10:00:00+08:00" },
+    "test_design": { "status": "done", "updated_at": "2026-06-18T11:00:00+08:00" },
+    "exec": { "status": "done", "updated_at": "2026-06-18T12:00:00+08:00" },
+    "verify": { "status": "passed", "updated_at": "2026-06-18T13:00:00+08:00" },
+    "deploy": { "status": "done", "updated_at": "2026-06-18T14:00:00+08:00" },
+    "e2e_test": { "status": "done", "updated_at": "2026-06-18T14:30:00+08:00" },
+    "e2e_gate": { "status": "waiting_human", "updated_at": "2026-06-18T15:00:00+08:00" }
+  }
+}

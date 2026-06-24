@@ -1,0 +1,21 @@
+{
+  "base_url": "https://ci.example.com",
+  "auth": {
+    "user": "your-jenkins-user",
+    "token": "<复制为 config.local.json 后在这里填真实 API token>"
+  },
+  "jobs": {
+    "home": {
+      "job": "home-service-deploy",
+      "branch_param": "BRANCH",
+      "default_branch": "feature/your-branch",
+      "default_params": {}
+    },
+    "user": {
+      "job": "user-service-deploy",
+      "branch_param": "BRANCH",
+      "default_branch": "main",
+      "default_params": {}
+    }
+  }
+}

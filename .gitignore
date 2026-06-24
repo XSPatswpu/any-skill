@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 统一约定:任何 skill/plugin 的本地敏感配置都叫 config.local.json,一律排除
+**/config.local.json
+
+# 编辑器临时/交换文件(vim 编辑 config.local.json 会产生 .*.swp,可能含敏感缓冲)
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 分发包产物
+*.zip
+
+# Claude Code local settings (harness-generated)
+.claude/settings.local.json
